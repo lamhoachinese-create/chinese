@@ -692,12 +692,56 @@ add("HSK 3","Game từ vựng","Game từ vựng bài 18","https://wordwall.net/
 /* ---------- TRẺ EM ---------- */
   /* Tạo danh sách 15 bài tự động.
    quyen = 1 hoặc 2 · loai = tên thư mục trên GitHub ("baitap" hoặc "baihoc") */
+/* ===== TÊN NỘI DUNG TỪNG BÀI (điền vào đây, để "" nếu chưa có) =====
+   Chỉ cần điền theo số bài: 1: "Tên bài", 2: "Tên bài", ... */
+const EASY_TITLES = {
+  1: {   // Easy 1
+    1: "",
+    2: "",
+    3: "",
+    4: "",
+    5: "",
+    6: "",
+    7: "",
+    8: "",
+    9: "",
+    10: "",
+    11: "",
+    12: "",
+    13: "Hoạt động hàng ngày",
+    14: "Phương tiện giao thông",
+    15: ""
+  },
+  2: {   // Easy 2
+    1: "",
+    2: "",
+    3: "",
+    4: "",
+    5: "",
+    6: "",
+    7: "",
+    8: "",
+    9: "",
+    10: "",
+    11: "",
+    12: "",
+    13: "",
+    14: "",
+    15: ""
+  }
+};
+
 function easyLessons(quyen, loai, soBai = 15){
-  return Array.from({length: soBai}, (_, i) => ({
-    name: `Bài ${i + 1}`,
-    description: `Easy ${quyen} – Bài ${i + 1}`,
-    url: `kids/easy${quyen}/${loai}/bai${i + 1}.html`
-  }));
+  return Array.from({length: soBai}, (_, i) => {
+    const n = i + 1;
+    const title = (EASY_TITLES[quyen] && EASY_TITLES[quyen][n]) || "";
+    return {
+      // Có tên: "Bài 13 : Hoạt động hàng ngày" – chưa có tên: chỉ "Bài 13"
+      name: title ? `Bài ${n} : ${title}` : `Bài ${n}`,
+      description: `Easy ${quyen} – Bài ${n}`,
+      url: `kids/easy${quyen}/${loai}/bai${n}.html`
+    };
+  });
 }
 
 const KIDS_FOLDERS = [
